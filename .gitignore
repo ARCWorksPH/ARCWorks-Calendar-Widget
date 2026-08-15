@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+build/
+release/
+
+# Electron packaging binaries
+*.exe
+*.msi
+*.blockmap
+
+# User data — never commit personal notes/settings
+data/notes.json
+data/settings.json
+
+# Cached holiday data (regenerated at runtime)
+holidays/*.json
+!holidays/ph-holidays.json
+!holidays/.gitkeep
+!data/.gitkeep
+
+# OS / Editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

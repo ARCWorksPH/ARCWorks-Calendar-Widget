@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="
+      default-src 'self';
+      style-src 'self';
+      script-src 'self';
+    "
+  >
+
+  <meta
+    name="viewport"
+    content="
+      width=device-width,
+      initial-scale=1.0
+    "
+  >
+
+  <title>
+    ARCWorks Calendar
+  </title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+
+</head>
+
+
+<body>
+
+  <main class="calendar-widget">
+
+
+    <div
+      id="calendarScaleWrapper"
+      class="calendar-scale-wrapper"
+    >
+
+
+      <!-- Header -->
+
+      <header class="calendar-header">
+
+        <button
+          id="prevMonth"
+          class="nav-button"
+          title="Previous month"
+        >
+          &lt;
+        </button>
+
+
+        <div class="date-selector">
+
+          <button
+            id="monthButton"
+            class="date-part-button"
+            title="Choose month"
+          >
+            August
+          </button>
+
+
+          <button
+            id="yearButton"
+            class="date-part-button"
+            title="Choose year"
+          >
+            2026
+          </button>
+
+        </div>
+
+
+        <button
+          id="nextMonth"
+          class="nav-button"
+          title="Next month"
+        >
+          &gt;
+        </button>
+
+      </header>
+
+
+
+      <!-- Month picker -->
+
+      <div
+        id="monthPicker"
+        class="picker-panel hidden"
+      ></div>
+
+
+
+      <!-- Year picker -->
+
+      <div
+        id="yearPicker"
+        class="
+          picker-panel
+          year-picker
+          hidden
+        "
+      >
+
+        <div class="year-picker-controls">
+
+          <button
+            id="previousYearRange"
+            class="picker-nav-button"
+          >
+            &lt;
+          </button>
+
+
+          <span
+            id="yearRangeLabel"
+          ></span>
+
+
+          <button
+            id="nextYearRange"
+            class="picker-nav-button"
+          >
+            &gt;
+          </button>
+
+        </div>
+
+
+        <div
+          id="yearGrid"
+        ></div>
+
+      </div>
+
+
+
+      <!-- Weekdays -->
+
+      <section class="weekdays">
+
+        <div class="weekend-heading">
+          Sun
+        </div>
+
+        <div>Mon</div>
+        <div>Tue</div>
+        <div>Wed</div>
+        <div>Thu</div>
+        <div>Fri</div>
+
+        <div class="weekend-heading">
+          Sat
+        </div>
+
+      </section>
+
+
+
+      <!-- Calendar -->
+
+      <section
+        id="calendarGrid"
+        class="calendar-grid"
+      ></section>
+
+
+
+      <!-- Footer -->
+
+      <footer class="calendar-footer">
+
+        <button
+          id="settingsButton"
+          class="
+            footer-button
+            settings-button
+          "
+          title="Widget settings"
+        >
+          ⚙
+        </button>
+
+
+        <button
+          id="todayButton"
+          class="today-button"
+        >
+          Today
+        </button>
+
+
+        <div
+          class="footer-spacer"
+        ></div>
+
+      </footer>
+
+
+    </div>
+
+
+
+    <!-- Settings -->
+
+    <div
+      id="settingsPanel"
+      class="settings-panel hidden"
+    >
+
+      <div class="settings-title">
+        Widget Size
+      </div>
+
+
+      <div
+        id="scaleOptions"
+        class="scale-options"
+      >
+
+        <button data-scale="70">
+          70%
+        </button>
+
+        <button data-scale="80">
+          80%
+        </button>
+
+        <button data-scale="100">
+          100%
+        </button>
+
+        <button data-scale="150">
+          150%
+        </button>
+
+      </div>
+
+
+      <label class="toggle-setting">
+
+        <input
+          id="alwaysOnTopToggle"
+          type="checkbox"
+        >
+
+        <span>
+          Always on top
+        </span>
+
+      </label>
+
+    </div>
+
+
+
+    <!-- Note editor -->
+
+    <div
+      id="noteOverlay"
+      class="note-overlay hidden"
+    >
+
+      <section
+        id="noteEditor"
+        class="note-editor"
+        role="dialog"
+        aria-modal="true"
+      >
+
+        <div class="note-header">
+
+          <div>
+
+            <div class="note-label">
+              Note
+            </div>
+
+
+            <div
+              id="noteDateTitle"
+              class="note-date"
+            ></div>
+
+          </div>
+
+
+          <button
+            id="closeNoteButton"
+            class="note-close-button"
+            title="Close"
+          >
+            ×
+          </button>
+
+        </div>
+
+
+        <textarea
+          id="noteText"
+          maxlength="5000"
+          placeholder="Write something for this date..."
+        ></textarea>
+
+
+        <div class="note-actions">
+
+          <button
+            id="deleteNoteButton"
+            class="note-delete-button"
+          >
+            Delete
+          </button>
+
+
+          <button
+            id="saveNoteButton"
+            class="note-save-button"
+          >
+            Save
+          </button>
+
+        </div>
+
+      </section>
+
+    </div>
+
+
+  </main>
+
+
+  <script
+    src="renderer.js"
+  ></script>
+
+</body>
+
+</html>
