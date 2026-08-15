@@ -28,3 +28,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# Internal publish instructions
+github-publish-instructions.md
